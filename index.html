@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 1: Participant Workbook - Cardio AI Leadership Program</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #1F4788;
+            --secondary-blue: #2E5A9D;
+            --light-blue: #4A7FB8;
+            --accent-red: #B85450;
+            --success-green: #2C5F2D;
+            --background: #FFFFFF;
+            --page-bg: #F8F9FA;
+            --text-dark: #212529;
+            --text-light: #6C757D;
+            --border: #DEE2E6;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--page-bg);
+        }
+
+        .page-container {
+            max-width: 8.5in;
+            margin: 0 auto;
+            background: var(--background);
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .page {
+            padding: 1in;
+            min-height: 11in;
+            background: var(--background);
+        }
+
+        /* Cover Page */
+        .cover-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 10in;
+        }
+
+        .program-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+
+        .module-subtitle {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--secondary-blue);
+            margin-bottom: 10px;
+        }
+
+        .module-description {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--text-light);
+            margin-bottom: 60px;
+        }
+
+        .participant-info {
+            margin-top: 60px;
+            text-align: left;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .info-field {
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .info-field label {
+            font-weight: 600;
+            margin-right: 10px;
+            min-width: 150px;
+        }
+
+        .info-field input {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-bottom: 2px solid var(--border);
+            font-size: 1rem;
+            background: transparent;
+        }
+
+        .info-field input:focus {
+            outline: none;
+            border-bottom-color: var(--primary-blue);
+        }
+
+        /* Navigation */
+        .nav-bar {
+            position: sticky;
+            top: 0;
+            background: var(--primary-blue);
+            color: white;
+            padding: 15px 30px;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .nav-bar h1 {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        /* Headings */
+        h1 {
+            color: var(--primary-blue);
+            font-size: 2rem;
+            margin: 40px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--primary-blue);
+        }
+
+        h2 {
+            color: var(--secondary-blue);
+            font-size: 1.5rem;
+            margin: 30px 0 15px 0;
+        }
+
+        h3 {
+            color: var(--light-blue);
+            font-size: 1.2rem;
+            margin: 20px 0 10px 0;
+        }
+
+        /* Paragraphs */
+        p {
+            margin: 15px 0;
+            text-align: justify;
+        }
+
+        /* Lists */
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 40px;
+        }
+
+        li {
+            margin: 10px 0;
+        }
+
+        /* Objectives Box */
+        .objectives-box {
+            background: #E8F5E9;
+            border-left: 4px solid var(--success-green);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .objectives-box h3 {
+            color: var(--success-green);
+            margin-top: 0;
+        }
+
+        /* Exercise Box */
+        .exercise-box {
+            background: #FFF3E0;
+            border-left: 4px solid var(--accent-red);
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 4px;
+            page-break-inside: avoid;
+        }
+
+        .exercise-box h3 {
+            color: var(--accent-red);
+            margin-top: 0;
+            font-size: 1.3rem;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            page-break-inside: avoid;
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: var(--primary-blue);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background: #F8F9FA;
+        }
+
+        .fill-in-cell {
+            background: #F5F5F5;
+            min-height: 60px;
+        }
+
+        /* Input fields in tables */
+        .editable-cell {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 8px;
+            min-height: 50px;
+            width: 100%;
+            font-family: Arial, sans-serif;
+            font-size: 0.95rem;
+        }
+
+        .editable-cell:focus {
+            outline: 2px solid var(--primary-blue);
+            background: #FFFEF0;
+        }
+
+        /* Reflection lines */
+        .reflection-line {
+            border: none;
+            border-bottom: 1px solid var(--border);
+            width: 100%;
+            margin: 20px 0;
+            padding: 10px 0;
+            font-size: 0.95rem;
+        }
+
+        .reflection-line:focus {
+            outline: none;
+            border-bottom: 2px solid var(--primary-blue);
+            background: #FFFEF0;
+        }
+
+        /* Key Concepts Box */
+        .key-concepts {
+            background: #E3F2FD;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border-left: 4px solid var(--light-blue);
+        }
+
+        .key-concepts h4 {
+            color: var(--secondary-blue);
+            margin-bottom: 15px;
+        }
+
+        /* Page break */
+        .page-break {
+            page-break-after: always;
+            height: 40px;
+            background: var(--page-bg);
+            margin: 40px -1in;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* TOC */
+        .toc {
+            margin: 30px 0;
+        }
+
+        .toc-item {
+            margin: 10px 0;
+            padding: 8px;
+            border-bottom: 1px dotted var(--border);
+        }
+
+        .toc-item a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .toc-item a:hover {
+            color: var(--secondary-blue);
+            text-decoration: underline;
+        }
+
+        /* Buttons */
+        .action-buttons {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 999;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-blue);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+            }
+
+            .page-container {
+                max-width: 100%;
+                box-shadow: none;
+            }
+
+            .page {
+                padding: 0.5in;
+            }
+
+            .nav-bar, .action-buttons {
+                display: none;
+            }
+
+            .page-break {
+                display: none;
+                page-break-after: always;
+            }
+
+            .editable-cell, .reflection-line {
+                border: 1px solid #ccc;
+                background: white;
+            }
+
+            h1 {
+                page-break-after: avoid;
+            }
+
+            .exercise-box, table {
+                page-break-inside: avoid;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page {
+                padding: 20px;
+            }
+
+            .program-title {
+                font-size: 1.8rem;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            table {
+                font-size: 0.85rem;
+            }
+
+            th, td {
+                padding: 8px;
+            }
+        }
+
+        /* Progress indicator */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--success-green), var(--light-blue));
+            z-index: 1001;
+            transition: width 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <div class="nav-bar">
+        <h1>📘 Module 1: Foundations of Cardiovascular AI Leadership</h1>
+    </div>
+
+    <div class="page-container">
+        <!-- Cover Page -->
+        <div class="page cover-page">
+            <div class="program-title">Cardio AI Global Leadership Program</div>
+            <div class="module-subtitle">MODULE 1: PARTICIPANT WORKBOOK</div>
+            <div class="module-description">Foundations of Cardiovascular AI Leadership</div>
+            
+            <div style="margin: 40px 0; color: var(--text-light);">
+                <p><strong>Duration:</strong> 4 Weeks</p>
+            </div>
+
+            <div class="participant-info">
+                <div class="info-field">
+                    <label>Participant Name:</label>
+                    <input type="text" placeholder="Enter your name">
+                </div>
+                <div class="info-field">
+                    <label>Organization:</label>
+                    <input type="text" placeholder="Enter your organization">
+                </div>
+                <div class="info-field">
+                    <label>Cohort:</label>
+                    <input type="text" placeholder="Enter cohort number">
+                </div>
+                <div class="info-field">
+                    <label>Start Date:</label>
+                    <input type="date">
+                </div>
+            </div>
+        </div>
+
+        <div class="page-break">• • •</div>
+
+        <!-- Table of Contents -->
+        <div class="page">
+            <h1>Table of Contents</h1>
+            <div class="toc">
+                <div class="toc-item">
+                    <a href="#welcome">
+                        <span>Welcome to Module 1</span>
+                        <span>3</span>
+                    </a>
+                </div>
+                <div class="toc-item">
+                    <a href="#week1">
+                        <span>Week 1: The Cardiovascular Crisis</span>
+                        <span>5</span>
+                    </a>
+                </div>
+                <div class="toc-item">
+                    <a href="#week2">
+                        <span>Week 2: AI Fundamentals for Healthcare Leaders</span>
+                        <span>12</span>
+                    </a>
+                </div>
+                <div class="toc-item">
+                    <a href="#week3">
+                        <span>Week 3: The Cardiovascular Care Ecosystem</span>
+                        <span>18</span>
+                    </a>
+                </div>
+                <div class="toc-item">
+                    <a href="#week4">
+                        <span>Week 4: Strategic Leadership in Healthcare Innovation</span>
+                        <span>24</span>
+                    </a>
+                </div>
+                <div class="toc-item">
+                    <a href="#appendix">
+                        <span>Appendix A: Additional Resources</span>
+                        <span>30</span>
+                    </a>
+                </div>
+                <div class="toc-item">
+                    <a href="#notes">
+                        <span>Notes & Reflections</span>
+                        <span>32</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-break">• • •</div>
+
+        <!-- Welcome Section -->
+        <div class="page" id="welcome">
+            <h1>Welcome to Module 1</h1>
+            
+            <p>Welcome to the Cardio AI Global Leadership Program! Over the next four weeks, you will embark on a transformative journey that will equip you with the foundational knowledge and strategic mindset needed to lead cardiovascular AI initiatives in your organization.</p>
+
+            <p>This module establishes the critical foundations for your learning journey, covering the global cardiovascular disease burden, AI technology fundamentals, the healthcare ecosystem, and strategic leadership principles. By the end of this module, you will have developed a comprehensive understanding of the landscape in which cardiovascular AI operates and the leadership capabilities required to drive meaningful change.</p>
+
+            <div class="objectives-box">
+                <h3>Module Learning Objectives</h3>
+                <p><em>By the end of this module, you will be able to:</em></p>
+                <ul>
+                    <li>Articulate the global burden of cardiovascular disease and identify key opportunities for AI-driven innovation</li>
+                    <li>Explain fundamental AI/ML concepts and their applications in cardiovascular care</li>
+                    <li>Map the cardiovascular care ecosystem and identify key stakeholders and their needs</li>
+                    <li>Apply strategic leadership frameworks to healthcare innovation challenges</li>
+                    <li>Assess your organization's readiness for cardiovascular AI implementation</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="page-break">• • •</div>
+
+        <!-- Week 1 -->
+        <div class="page" id="week1">
+            <h1>Week 1: The Cardiovascular Crisis</h1>
+
+            <h2>Lesson 1.1: Global Burden of Cardiovascular Disease</h2>
+
+            <h3>Overview</h3>
+            <p>Cardiovascular disease (CVD) remains the leading cause of death globally, accounting for an estimated 17.9 million lives annually. Despite significant advances in treatment and prevention, the burden continues to grow, driven by aging populations, urbanization, and lifestyle factors. Understanding this crisis is essential for identifying where AI can have the greatest impact.</p>
+
+            <h3>Key Concepts</h3>
+
+            <div class="key-concepts">
+                <h4>1. Epidemiology of CVD</h4>
+                <ul>
+                    <li>CVD causes 31% of all global deaths</li>
+                    <li>85% of CVD deaths are due to heart attacks and strokes</li>
+                    <li>Low- and middle-income countries account for over 75% of CVD deaths</li>
+                    <li>Age-standardized CVD death rates vary 5-fold across countries</li>
+                </ul>
+            </div>
+
+            <h4 style="margin-top: 30px;">2. Major CVD Categories</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Condition</th>
+                        <th>Annual Deaths</th>
+                        <th>AI Opportunities</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Coronary Heart Disease</strong></td>
+                        <td>9.4 million</td>
+                        <td>Risk prediction, FFR-CT, plaque analysis</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Stroke</strong></td>
+                        <td>6.7 million</td>
+                        <td>CT perfusion analysis, clot detection, triage</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Heart Failure</strong></td>
+                        <td>1.8 million</td>
+                        <td>Readmission prediction, remote monitoring, therapy optimization</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Arrhythmias</strong></td>
+                        <td>Varies</td>
+                        <td>ECG interpretation, AF detection, SCD prediction</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="key-concepts">
+                <h4>3. Economic Impact</h4>
+                <ul>
+                    <li>Direct healthcare costs: $316 billion annually in the U.S.</li>
+                    <li>Indirect costs (lost productivity): $237 billion</li>
+                    <li>Projected to reach $1.1 trillion by 2035 in the U.S. alone</li>
+                    <li>AI could reduce costs by improving early detection, prevention, and treatment efficiency</li>
+                </ul>
+            </div>
+
+            <div class="exercise-box">
+                <h3>EXERCISE 1.1: CVD Impact Analysis</h3>
+                <p><strong>Instructions:</strong> Research and document the cardiovascular disease burden in your region or country. Complete the table below.</p>
+
+                <table style="margin-top: 20px;">
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Your Response</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Annual CVD deaths in your region</td>
+                            <td class="fill-in-cell">
+                                <textarea class="editable-cell" rows="2" placeholder="Enter your research findings..."></textarea>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Most prevalent CVD condition</td>
+                            <td class="fill-in-cell">
+                                <textarea class="editable-cell" rows="2" placeholder="Enter your research findings..."></textarea>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Healthcare spending on CVD</td>
+                            <td class="fill-in-cell">
+                                <textarea class="editable-cell" rows="2" placeholder="Enter your research findings..."></textarea>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Key demographic at risk</td>
+                            <td class="fill-in-cell">
+                                <textarea class="editable-cell" rows="2" placeholder="Enter your research findings..."></textarea>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Biggest gap in CVD care</td>
+                            <td class="fill-in-cell">
+                                <textarea class="editable-cell" rows="2" placeholder="Enter your research findings..."></textarea>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4 style="margin-top: 30px;">Reflection Questions:</h4>
+                <p>1. How does the CVD burden in your region compare to global statistics?</p>
+                <textarea class="reflection-line" rows="3" placeholder="Write your reflection here..."></textarea>
+
+                <p>2. What specific AI applications could address the biggest gaps you identified?</p>
+                <textarea class="reflection-line" rows="3" placeholder="Write your reflection here..."></textarea>
+            </div>
+        </div>
+
+        <div class="page-break">• • •</div>
+
+        <!-- Week 2 -->
+        <div class="page" id="week2">
+            <h1>Week 2: AI Fundamentals for Healthcare Leaders</h1>
+
+            <h2>Lesson 2.1: Understanding Machine Learning and Deep Learning</h2>
+
+            <h3>Core AI Concepts</h3>
+            <p>As a healthcare leader, you don't need to be a data scientist, but you must understand AI fundamentals to make informed decisions about implementation, evaluate vendor claims, and communicate effectively with technical teams.</p>
+
+            <div class="key-concepts">
+                <h4>1. The AI Hierarchy</h4>
+                <ul>
+                    <li><strong>Artificial Intelligence (AI):</strong> Broad field of making machines intelligent</li>
+                    <li style="margin-left: 30px;"><strong>Machine Learning (ML):</strong> Subset of AI where systems learn from data</li>
+                    <li style="margin-left: 60px;"><strong>Deep Learning (DL):</strong> Subset of ML using neural networks with multiple layers</li>
+                </ul>
+            </div>
+
+            <h4 style="margin-top: 30px;">2. Types of Machine Learning</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Definition</th>
+                        <th>Cardiology Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Supervised</strong></td>
+                        <td>Learning from labeled data</td>
+                        <td>ECG classification: 10,000 labeled ECGs train model to detect AF</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Unsupervised</strong></td>
+                        <td>Finding patterns in unlabeled data</td>
+                        <td>Patient clustering: Grouping HF patients by similar characteristics</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Reinforcement</strong></td>
+                        <td>Learning through trial and rewards</td>
+                        <td>Therapy optimization: Learning best drug dosing through outcomes</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="key-concepts">
+                <h4>3. Deep Learning for Medical Imaging</h4>
+                <p>Deep learning has revolutionized medical imaging by enabling automated interpretation of complex images:</p>
+                <ul>
+                    <li><strong>Convolutional Neural Networks (CNNs):</strong> Specialized for processing images - used for echo, CT, MRI analysis</li>
+                    <li><strong>Recurrent Neural Networks (RNNs):</strong> Process sequential data - used for ECG signals and time-series monitoring</li>
+                    <li><strong>Transformer Models:</strong> Process unstructured text - used for extracting information from clinical notes</li>
+                </ul>
+            </div>
+
+            <div class="exercise-box">
+                <h3>EXERCISE 2.1: AI Application Mapping</h3>
+                <p><strong>Instructions:</strong> Identify three current or potential AI applications in your organization and classify them by ML type.</p>
+
+                <table style="margin-top: 20px;">
+                    <thead>
+                        <tr>
+                            <th>Application</th>
+                            <th>ML Type</th>
+                            <th>Data Needed</th>
+                            <th>Current Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="fill-in-cell">
+                                <textarea class="editable-cell" rows="2" placeholder="e.g., ECG interpretation"></textarea>
+                            </td>
+                            <td class="fill-in-cell">
+                                <textarea class="editable-cell" rows="2" placeholder="e.g., Supervised"></textarea>
+                            </td>
+                            <td class="fill-in-cell">
+                                <textarea class="editable-cell" rows="2" placeholder="e.g., Labeled ECGs"></textarea>
+                            </td>
+                            <td class="fill-in-cell">
+                                <textarea class="editable-cell" rows="2" placeholder="e.g., Pilot phase"></textarea>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="fill-in-cell">
+                                <textarea class="editable-cell" rows="2"></textarea>
+                            </td>
+                            <td class="fill-in-cell">
+                                <textarea class="editable-cell" rows="2"></textarea>
+                            </td>
+                            <td class="fill-in-cell">
+                                <textarea class="editable-cell" rows="2"></textarea>
+                            </td>
+                            <td class="fill-in-cell">
+                                <textarea class="editable-cell" rows="2"></textarea>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="fill-in-cell">
+                                <textarea class="editable-cell" rows="2"></textarea>
+                            </td>
+                            <td class="fill-in-cell">
+                                <textarea class="editable-cell" rows="2"></textarea>
+                            </td>
+                            <td class="fill-in-cell">
+                                <textarea class="editable-cell" rows="2"></textarea>
+                            </td>
+                            <td class="fill-in-cell">
+                                <textarea class="editable-cell" rows="2"></textarea>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="page-break">• • •</div>
+
+        <!-- Week 3 -->
+        <div class="page" id="week3">
+            <h1>Week 3: The Cardiovascular Care Ecosystem</h1>
+
+            <h2>Lesson 3.1: Mapping Stakeholders and Patient Journeys</h2>
+
+            <h3>Understanding the Ecosystem</h3>
+            <p>Successful cardiovascular AI solutions must create value for multiple stakeholders across the care continuum. Understanding each stakeholder's needs, pain points, and decision criteria is critical for adoption.</p>
+
+            <h4>Key Stakeholders in Cardiovascular Care:</h4>
+
+            <div class="key-concepts">
+                <h4>1. Patients and Caregivers</h4>
+                <ul>
+                    <li><strong>Needs:</strong> Accurate diagnosis, effective treatment, reduced anxiety, better outcomes</li>
+                    <li><strong>Pain points:</strong> Wait times, fragmented care, lack of understanding, financial burden</li>
+                    <li><strong>AI value:</strong> Faster diagnosis, personalized treatment, remote monitoring, patient education</li>
+                </ul>
+            </div>
+
+            <div class="key-concepts">
+                <h4>2. Cardiologists and Cardiac Surgeons</h4>
+                <ul>
+                    <li><strong>Needs:</strong> Accurate tools, workflow efficiency, clinical decision support, risk mitigation</li>
+                    <li><strong>Pain points:</strong> Time pressure, documentation burden, variability in interpretation, malpractice concerns</li>
+                    <li><strong>AI value:</strong> Automated measurements, second reader, predictive analytics, reduced burnout</li>
+                </ul>
+            </div>
+
+            <div class="key-concepts">
+                <h4>3. Hospital Systems and Care Delivery Organizations</h4>
+                <ul>
+                    <li><strong>Needs:</strong> Improved outcomes, operational efficiency, competitive advantage, cost reduction</li>
+                    <li><strong>Pain points:</strong> Readmissions, resource constraints, quality metrics, reimbursement pressure</li>
+                    <li><strong>AI value:</strong> Risk stratification, resource optimization, quality improvement, market differentiation</li>
+                </ul>
+            </div>
+
+            <div class="key-concepts">
+                <h4>4. Payers (Insurance Companies, Medicare/Medicaid)</h4>
+                <ul>
+                    <li><strong>Needs:</strong> Cost containment, population health, evidence-based care, fraud prevention</li>
+                    <li><strong>Pain points:</strong> Rising CVD costs, preventable admissions, variation in care quality</li>
+                    <li><strong>AI value:</strong> Early intervention, preventive care, appropriate utilization, value-based contracts</li>
+                </ul>
+            </div>
+
+            <div class="exercise-box">
+                <h3>EXERCISE 3.1: Stakeholder Value Proposition Canvas</h3>
+                <p><strong>Instructions:</strong> Choose one cardiovascular AI application and complete the value proposition canvas for two key stakeholders.</p>
+
+                <p style="margin: 20px 0;"><strong>AI Application:</strong> <input type="text" style="width: 70%; padding: 8px; border: 1px solid var(--border); border-radius: 4px;" placeholder="e.g., Heart failure readmission prediction"></p>
+
+                <table style="margin-top: 20px;">
+                    <thead>
+                        <tr>
+                            <th style="width: 20%;"></th>
+                            <th style="width: 40%;">Stakeholder 1: <input type="text" style="width: 70%; padding: 4px; border: 1px solid white;" placeholder="e.g., Cardiologists"></th>
+                            <th style="width: 40%;">Stakeholder 2: <input type="text" style="width: 70%; padding: 4px; border: 1px solid white;" placeholder="e.g., Hospital Administrators"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Needs</strong></td>
+                            <td class="fill-in-cell">
+                                <textarea class="editable-cell" rows="3"></textarea>
+                            </td>
+                            <td class="fill-in-cell">
+                                <textarea class="editable-cell" rows="3"></textarea>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Pain Points</strong></td>
+                            <td class="fill-in-cell">
+                                <textarea class="editable-cell" rows="3"></textarea>
+                            </td>
+                            <td class="fill-in-cell">
+                                <textarea class="editable-cell" rows="3"></textarea>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>AI Benefits</strong></td>
+                            <td class="fill-in-cell">
+                                <textarea class="editable-cell" rows="3"></textarea>
+                            </td>
+                            <td class="fill-in-cell">
+                                <textarea class="editable-cell" rows="3"></textarea>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Adoption Barriers</strong></td>
+                            <td class="fill-in-cell">
+                                <textarea class="editable-cell" rows="3"></textarea>
+                            </td>
+                            <td class="fill-in-cell">
+                                <textarea class="editable-cell" rows="3"></textarea>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="page-break">• • •</div>
+
+        <!-- Week 4 -->
+        <div class="page" id="week4">
+            <h1>Week 4: Strategic Leadership in Healthcare Innovation</h1>
+
+            <h2>Lesson 4.1: Leading Transformation</h2>
+
+            <h3>Leadership in the AI Era</h3>
+            <p>Leading AI initiatives in healthcare requires a unique blend of technical understanding, clinical knowledge, change management expertise, and strategic vision. This lesson explores frameworks for effective leadership in healthcare innovation.</p>
+
+            <div class="key-concepts">
+                <h4>Kotter's 8-Step Change Model (Applied to Healthcare AI)</h4>
+                <ol>
+                    <li><strong>Create Urgency:</strong> Articulate the compelling case for AI adoption</li>
+                    <li><strong>Build a Guiding Coalition:</strong> Assemble cross-functional AI leadership team</li>
+                    <li><strong>Form a Strategic Vision:</strong> Define what success looks like</li>
+                    <li><strong>Enlist a Volunteer Army:</strong> Build grassroots support among clinicians</li>
+                    <li><strong>Enable Action:</strong> Remove barriers to AI implementation</li>
+                    <li><strong>Generate Short-Term Wins:</strong> Demonstrate early ROI and clinical value</li>
+                    <li><strong>Sustain Acceleration:</strong> Scale successful pilots across organization</li>
+                    <li><strong>Institute Change:</strong> Embed AI into organizational culture</li>
+                </ol>
+            </div>
+
+            <div class="exercise-box">
+                <h3>FINAL PROJECT: Organizational AI Readiness Assessment</h3>
+                <p><strong>Instructions:</strong> Assess your organization's readiness for cardiovascular AI implementation across five key dimensions. Rate each on a scale of 1-5 (1=Not Ready, 5=Fully Ready) and provide supporting evidence.</p>
+
+                <table style="margin-top: 20px;">
+                    <thead>
+                        <tr>
+                            <th style="width: 25%;">Dimension</th>
+                            <th style="width: 15%;">Rating (1-5)</th>
+                            <th style="width: 60%;">Evidence & Action Items</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Leadership Support</strong></td>
+                            <td class="fill-in-cell" style="text-align: center;">
+                                <input type="number" min="1" max="5" style="width: 60px; padding: 8px; font-size: 1.1rem; text-align: center; border: 2px solid var(--border); border-radius: 4px;">
+                            </td>
+                            <td class="fill-in-cell">
+                                <textarea class="editable-cell" rows="3"></textarea>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Data Infrastructure</strong></td>
+                            <td class="fill-in-cell" style="text-align: center;">
+                                <input type="number" min="1" max="5" style="width: 60px; padding: 8px; font-size: 1.1rem; text-align: center; border: 2px solid var(--border); border-radius: 4px;">
+                            </td>
+                            <td class="fill-in-cell">
+                                <textarea class="editable-cell" rows="3"></textarea>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Clinical Engagement</strong></td>
+                            <td class="fill-in-cell" style="text-align: center;">
+                                <input type="number" min="1" max="5" style="width: 60px; padding: 8px; font-size: 1.1rem; text-align: center; border: 2px solid var(--border); border-radius: 4px;">
+                            </td>
+                            <td class="fill-in-cell">
+                                <textarea class="editable-cell" rows="3"></textarea>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Technical Capability</strong></td>
+                            <td class="fill-in-cell" style="text-align: center;">
+                                <input type="number" min="1" max="5" style="width: 60px; padding: 8px; font-size: 1.1rem; text-align: center; border: 2px solid var(--border); border-radius: 4px;">
+                            </td>
+                            <td class="fill-in-cell">
+                                <textarea class="editable-cell" rows="3"></textarea>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Financial Resources</strong></td>
+                            <td class="fill-in-cell" style="text-align: center;">
+                                <input type="number" min="1" max="5" style="width: 60px; padding: 8px; font-size: 1.1rem; text-align: center; border: 2px solid var(--border); border-radius: 4px;">
+                            </td>
+                            <td class="fill-in-cell">
+                                <textarea class="editable-cell" rows="3"></textarea>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4 style="margin-top: 30px;">Summary & Action Plan:</h4>
+                <p><strong>Total Readiness Score:</strong> <input type="number" min="0" max="25" style="width: 80px; padding: 8px; font-size: 1rem; border: 2px solid var(--border); border-radius: 4px;"> / 25</p>
+
+                <p style="margin-top: 20px;"><strong>Top 3 priorities for improving readiness:</strong></p>
+                <ol>
+                    <li><textarea class="reflection-line" rows="2"></textarea></li>
+                    <li><textarea class="reflection-line" rows="2"></textarea></li>
+                    <li><textarea class="reflection-line" rows="2"></textarea></li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="page-break">• • •</div>
+
+        <!-- Appendix -->
+        <div class="page" id="appendix">
+            <h1>Appendix A: Additional Resources</h1>
+
+            <h2>Recommended Reading</h2>
+            <ul>
+                <li>Deep Medicine by Eric Topol</li>
+                <li>The AI Physician by various authors</li>
+                <li>Leading Change by John Kotter</li>
+                <li>The Innovator's Prescription by Clayton Christensen</li>
+            </ul>
+
+            <h2>Key Journals</h2>
+            <ul>
+                <li>Nature Medicine</li>
+                <li>The Lancet Digital Health</li>
+                <li>JACC: Cardiovascular Imaging</li>
+                <li>Circulation: Cardiovascular Imaging</li>
+                <li>npj Digital Medicine</li>
+            </ul>
+
+            <h2>Online Resources</h2>
+            <ul>
+                <li>FDA Digital Health Center of Excellence</li>
+                <li>American College of Cardiology Digital Health Resources</li>
+                <li>Harvard Business School Healthcare Initiative</li>
+                <li>Stanford Center for Artificial Intelligence in Medicine and Imaging</li>
+            </ul>
+
+            <h2>Professional Societies</h2>
+            <ul>
+                <li>American College of Cardiology (ACC)</li>
+                <li>American Heart Association (AHA)</li>
+                <li>European Society of Cardiology (ESC)</li>
+                <li>Healthcare Information and Management Systems Society (HIMSS)</li>
+            </ul>
+        </div>
+
+        <div class="page-break">• • •</div>
+
+        <!-- Notes Section -->
+        <div class="page" id="notes">
+            <h1>Notes & Reflections</h1>
+            <p style="margin-bottom: 40px;">Use this space for notes, insights, and reflections throughout Module 1:</p>
+
+            <textarea class="reflection-line" rows="3" style="margin: 20px 0;"></textarea>
+            <textarea class="reflection-line" rows="3" style="margin: 20px 0;"></textarea>
+            <textarea class="reflection-line" rows="3" style="margin: 20px 0;"></textarea>
+            <textarea class="reflection-line" rows="3" style="margin: 20px 0;"></textarea>
+            <textarea class="reflection-line" rows="3" style="margin: 20px 0;"></textarea>
+            <textarea class="reflection-line" rows="3" style="margin: 20px 0;"></textarea>
+            <textarea class="reflection-line" rows="3" style="margin: 20px 0;"></textarea>
+            <textarea class="reflection-line" rows="3" style="margin: 20px 0;"></textarea>
+            <textarea class="reflection-line" rows="3" style="margin: 20px 0;"></textarea>
+            <textarea class="reflection-line" rows="3" style="margin: 20px 0;"></textarea>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <button class="btn btn-primary" onclick="window.print()">🖨️ Print</button>
+        <button class="btn btn-secondary" onclick="saveProgress()">💾 Save</button>
+        <button class="btn btn-secondary" onclick="scrollToTop()">⬆️ Top</button>
+    </div>
+
+    <script>
+        // Progress bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Scroll to top
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Save progress (to localStorage)
+        function saveProgress() {
+            const inputs = document.querySelectorAll('input[type="text"], input[type="date"], input[type="number"], textarea');
+            const data = {};
+            
+            inputs.forEach((input, index) => {
+                data[`field_${index}`] = input.value;
+            });
+            
+            localStorage.setItem('module1_workbook_progress', JSON.stringify(data));
+            alert('✅ Progress saved! Your responses have been stored locally.');
+        }
+
+        // Load progress on page load
+        window.addEventListener('load', () => {
+            const savedData = localStorage.getItem('module1_workbook_progress');
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                const inputs = document.querySelectorAll('input[type="text"], input[type="date"], input[type="number"], textarea');
+                
+                inputs.forEach((input, index) => {
+                    if (data[`field_${index}`]) {
+                        input.value = data[`field_${index}`];
+                    }
+                });
+                
+                console.log('✅ Previous progress loaded');
+            }
+        });
+
+        // Auto-save every 2 minutes
+        setInterval(() => {
+            const inputs = document.querySelectorAll('input, textarea');
+            let hasContent = false;
+            
+            inputs.forEach(input => {
+                if (input.value.trim() !== '') {
+                    hasContent = true;
+                }
+            });
+            
+            if (hasContent) {
+                saveProgress();
+                console.log('Auto-saved at ' + new Date().toLocaleTimeString());
+            }
+        }, 120000); // 2 minutes
+
+        // Calculate total score
+        document.querySelectorAll('input[type="number"][min="1"][max="5"]').forEach(input => {
+            input.addEventListener('input', calculateTotalScore);
+        });
+
+        function calculateTotalScore() {
+            const ratingInputs = document.querySelectorAll('input[type="number"][min="1"][max="5"]');
+            let total = 0;
+            
+            ratingInputs.forEach(input => {
+                if (input.value) {
+                    total += parseInt(input.value);
+                }
+            });
+            
+            const totalScoreInput = document.querySelector('input[type="number"][min="0"][max="25"]');
+            if (totalScoreInput) {
+                totalScoreInput.value = total;
+            }
+        }
+
+        // Print optimization
+        window.onbeforeprint = () => {
+            console.log('Preparing document for printing...');
+        };
+
+        // Welcome message
+        console.log('%c📘 Module 1 Participant Workbook', 'color: #1F4788; font-size: 20px; font-weight: bold;');
+        console.log('%cYour progress is automatically saved every 2 minutes', 'color: #2E5A9D; font-size: 14px;');
+    </script>
+</body>
+</html>
